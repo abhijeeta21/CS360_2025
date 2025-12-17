@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ray Tracing Scene with WebGL</title>
+    <script type="text/javascript" src="scene.js"></script>
+  </head>
+
+  <body onload="initializeApplication();">
+    <canvas id="scene" width="600" height="600" style="border: none"></canvas>
+    
+    <div class="controls">
+      <div class="shading-controls">
+          <h3>Rendering Modes:</h3>
+          <button id="phong" onclick="updateRenderMode(false, false);">Basic Phong</button>
+          <button id="phong-reflection" onclick="updateRenderMode(true, false);">Phong with Reflection</button>
+          <button id="phong-shadow" onclick="updateRenderMode(false, true);">Phong with Shadow</button>
+          <button id="phong-shadow-reflection" onclick="updateRenderMode(true, true);">Complete Rendering</button>
+      </div>
+      <br />
+      <div class="slider-container" style="display: flex; align-items: center; margin-bottom: 10px;">
+        <label class="slider-label" for="lightSlider" style="margin-right: 10px;">Light Position Control:</label>
+        <input 
+          type="range" 
+          id="lightSlider" 
+          class="slider" 
+          min="-5.0" 
+          max="5.0" 
+          step="0.1" 
+          value="-2.0" 
+          style="width: 200px; height: 5px; -webkit-appearance: none; appearance: none; background-color: #0996e2; border-radius: 5px; outline: none;"/>
+      </div>
+      <br />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Advanced 3D Shading Techniques</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="text/javascript" src="glMatrix-0.9.5.min.js"></script>
+    <script type="text/javascript" src="shading.js"></script>
+    <style>
+        /* Main layout styling */
+        body { 
+            margin: 50px;
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+        }
+        
+        /* Header styling */
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        /* Section headings for each technique */
+        .viewport-title {
+            float: left;
+            width: 400px;
+            color: #444;
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 10px;
+        }
+        
+        /* Canvas styling */
+        canvas {
+            border: 1px solid #ddd;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin: 0 auto;
+            display: block;
+        }
+        
+        /* Control elements */
+        .slider-container {
+            width: 300px;
+            margin: 10px;
+            clear: both;
+        }
+        
+        .control-panel {
+            float: left;
+            margin-top: 30px;
+        }
+        
+        /* Slider styling */
+        .slider {
+            width: 300px;
+            margin: 10px 0;
+        }
+        
+        /* Reset button styling */
+        .reset-button {
+            float: left;
+            margin-top: 30px;
+            margin-left: 20px;
+            background-color: #fff;
+            border-radius: 24px;
+            box-shadow: rgba(0, 0, 0, .2) 0 3px 5px -1px,rgba(0, 0, 0, .14) 0 6px 10px 0,rgba(0, 0, 0, .12) 0 1px 18px 0;
+            box-sizing: border-box;
+            color: #3c4043;
+            cursor: pointer;
+            display: inline-flex;
+            font-family: "Google Sans", Roboto, Arial, sans-serif;
+            font-size: 14px;
+            height: 48px;
+            justify-content: center;
+            align-items: center;
+            letter-spacing: .25px;
+            overflow: visible;
+            padding: 2px 24px;
+            position: relative;
+            width: auto;
+            transition: all 0.2s ease;
+        }
+
+        .reset-button:hover {
+            background: #F6F9FE;
+            color: #174ea6;
+        }
+
+        .reset-button:active {
+            box-shadow: 0 4px 4px 0 rgb(60 64 67 / 30%), 0 8px 12px 6px rgb(60 64 67 / 15%);
+            outline: none;
+        }
+
+        .reset-button:focus {
+            outline: none;
+            border: 2px solid #4285f4;
+        }
+        
+        /* Clearfix for layout */
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+    </style>
+  </head>
+
+  <body onload="initializeWebGL();">
+    <!-- Main header -->
+    <div>
+      <h1>Comparing 3D Shading Techniques</h1>
+      <!-- Canvas for rendering the scenes -->
+      <canvas
+        id="assn2"
+        width="1200"
+        height="400"
+      ></canvas>
+    </div>
+    
+    <!-- Viewport titles -->
+    <div class="clearfix">
+      <h2 class="viewport-title">Flat Shading (Per-Face)</h2> 
+      <h2 class="viewport-title">Gouraud Shading (Per-Vertex)</h2> 
+      <h2 class="viewport-title">Phong Shading (Per-Fragment)</h2>
+    </div>
+
+    <!-- Controls area -->
+    <div class="clearfix" style="margin-top: 60px;">
+      <div class="control-panel">
+          <!-- Light position control -->
+          <div class="slider-container">
+              <b>Light Position X-axis:</b> 
+              <input type="range" class="slider" id="light-slider" 
+                     min="-15.0" max="15.0" step="1.0" value="3.0">
+          </div>
+          
+          <!-- Camera zoom control -->
+          <div class="slider-container">
+              <b>Camera Distance (Zoom):</b> 
+              <input type="range" class="slider" id="camera-slider" 
+                     min="0.0" max="15.0" step="1.0" value="2.0">
+          </div>
+      </div>
+      
+      <!-- Reset button -->
+      <button class="reset-button" onClick="window.location.reload();">RESET ALL</button>
+    </div>
+    
+    <!-- Instructions for user -->
+    <div style="clear: both; margin-top: 40px; padding: 15px; background: #eee; border-radius: 5px;">
+      <p><strong>Instructions:</strong> Click and drag in any viewport to rotate the scene. 
+      Use the sliders to adjust lighting and camera distance. 
+      Each viewport demonstrates a different shading technique applied to 3D objects.</p>
+    </div>
+  </body>
+</html>
